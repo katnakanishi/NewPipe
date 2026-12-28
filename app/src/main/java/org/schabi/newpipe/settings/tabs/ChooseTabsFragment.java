@@ -223,6 +223,9 @@ public class ChooseTabsFragment extends Fragment {
 
         for (final Tab.Type type : Tab.Type.values()) {
             final Tab tab = type.getTab();
+            if (TabsJsonHelper.isHidden(tab)) {
+                continue;
+            }
             switch (type) {
                 case BLANK:
                     if (!tabList.contains(tab)) {

@@ -9,8 +9,10 @@ import com.grack.nanojson.JsonParserException;
 import com.grack.nanojson.JsonStringWriter;
 import com.grack.nanojson.JsonWriter;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -20,12 +22,24 @@ public final class TabsJsonHelper {
     private static final String JSON_TABS_ARRAY_KEY = "tabs";
 
     private static final List<Tab> FALLBACK_INITIAL_TABS_LIST = List.of(
-            Tab.Type.DEFAULT_KIOSK.getTab(),
             Tab.Type.FEED.getTab(),
             Tab.Type.SUBSCRIPTIONS.getTab(),
-            Tab.Type.BOOKMARKS.getTab());
+            Tab.Type.BOOKMARKS.getTab(),
+            Tab.Type.HISTORY.getTab());
+
+    /**
+     * Tab types which are not offered in this fork. They are still known to {@link Tab}, so that
+     * settings exported from other NewPipe versions can be read.
+     */
+    private static final Set<Tab.Type> HIDDEN_TAB_TYPES = EnumSet.of(
+            Tab.Type.DEFAULT_KIOSK,
+            Tab.Type.KIOSK);
 
     private TabsJsonHelper() { }
+
+    public static boolean isHidden(final Tab tab) {
+        return HIDDEN_TAB_TYPES.contains(Tab.typeFrom(tab.getTabId()));
+    }
 
     /**
      * Try to reads the passed JSON and returns the list of tabs if no error were encountered.
@@ -58,6 +72,7 @@ public final class TabsJsonHelper {
             final var returnTabs = tabsArray.streamAsJsonObjects()
                     .map(Tab::from)
                     .filter(Objects::nonNull)
+                    .filter(tab -> !isHidden(tab))
                     .collect(Collectors.toUnmodifiableList());
 
             return returnTabs.isEmpty() ? getDefaultTabs() : returnTabs;
