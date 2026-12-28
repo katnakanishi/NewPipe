@@ -22,7 +22,6 @@ public final class TabsJsonHelper {
     private static final String JSON_TABS_ARRAY_KEY = "tabs";
 
     private static final List<Tab> FALLBACK_INITIAL_TABS_LIST = List.of(
-            Tab.Type.FEED.getTab(),
             Tab.Type.SUBSCRIPTIONS.getTab(),
             Tab.Type.BOOKMARKS.getTab(),
             Tab.Type.HISTORY.getTab());
@@ -33,7 +32,9 @@ public final class TabsJsonHelper {
      */
     private static final Set<Tab.Type> HIDDEN_TAB_TYPES = EnumSet.of(
             Tab.Type.DEFAULT_KIOSK,
-            Tab.Type.KIOSK);
+            Tab.Type.KIOSK,
+            Tab.Type.FEED,
+            Tab.Type.FEEDGROUP);
 
     private TabsJsonHelper() { }
 
