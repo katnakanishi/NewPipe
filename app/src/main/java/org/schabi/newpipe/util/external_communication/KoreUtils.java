@@ -9,7 +9,6 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.preference.PreferenceManager;
 
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.extractor.ServiceList;
@@ -28,9 +27,7 @@ public final class KoreUtils {
 
     public static boolean shouldShowPlayWithKodi(@NonNull final Context context,
                                                  final int serviceId) {
-        return isServiceSupportedByKore(serviceId)
-                && PreferenceManager.getDefaultSharedPreferences(context)
-                .getBoolean(context.getString(R.string.show_play_with_kodi_key), false);
+        return false; // Kodi integration is disabled in this fork
     }
 
     /**
