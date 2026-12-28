@@ -35,7 +35,7 @@
         app:iconSpaceReserved="false" />
 
     <PreferenceScreen
-        android:fragment="org.schabi.newpipe.settings.NotificationsSettingsFragment"
+        android:fragment="org.schabi.newpipe.settings.PlayerNotificationSettingsFragment"
         android:icon="@drawable/ic_notifications"
         android:title="@string/notifications"
         app:iconSpaceReserved="false" />

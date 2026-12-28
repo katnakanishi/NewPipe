@@ -276,7 +276,7 @@ public class ChannelFragment extends BaseStateFragment<ChannelInfo>
                 .map(List::isEmpty)
                 .distinctUntilChanged()
                 .skip(1) // channel has just been opened
-                .filter(x -> NotificationHelper.areNewStreamsNotificationsEnabled(requireContext()))
+                .filter(x -> false) // new stream notifications are disabled in this fork
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(isEmpty -> {
                     if (!isEmpty) {
@@ -430,7 +430,7 @@ public class ChannelFragment extends BaseStateFragment<ChannelInfo>
             );
         }
 
-        menuNotifyButton.setVisible(subscription != null);
+        menuNotifyButton.setVisible(false); // disabled in this fork
     }
 
     private void setNotify(final boolean isEnabled) {
