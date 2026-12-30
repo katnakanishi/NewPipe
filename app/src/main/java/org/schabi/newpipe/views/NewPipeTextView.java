@@ -1,13 +1,16 @@
 package org.schabi.newpipe.views;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.text.method.MovementMethod;
 import android.util.AttributeSet;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatTextView;
+import androidx.core.content.res.ResourcesCompat;
 
+import org.schabi.newpipe.R;
 import org.schabi.newpipe.util.NewPipeTextViewHelper;
 import org.schabi.newpipe.util.external_communication.ShareUtils;
 
@@ -25,16 +28,25 @@ public class NewPipeTextView extends AppCompatTextView {
 
     public NewPipeTextView(@NonNull final Context context) {
         super(context);
+        useAppFont();
     }
 
     public NewPipeTextView(@NonNull final Context context, @Nullable final AttributeSet attrs) {
         super(context, attrs);
+        useAppFont();
     }
 
     public NewPipeTextView(@NonNull final Context context,
                            @Nullable final AttributeSet attrs,
                            final int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        useAppFont();
+    }
+
+    private void useAppFont() {
+        final Typeface current = getTypeface();
+        setTypeface(ResourcesCompat.getFont(getContext(), R.font.app_font),
+                current == null ? Typeface.NORMAL : current.getStyle());
     }
 
     @Override

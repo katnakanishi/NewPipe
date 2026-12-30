@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingVertical="8dp">
+
+    <ImageView
+        android:id="@+id/nav_icon"
+        android:layout_width="64dp"
+        android:layout_height="34dp"
+        android:background="@drawable/nav_pill"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        app:tint="@color/nav_icon"
+        tools:src="@drawable/ic_rss_feed" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/nav_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:text="@string/nav_new" />
+
+</LinearLayout>

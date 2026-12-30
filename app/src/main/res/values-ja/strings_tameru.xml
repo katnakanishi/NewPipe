@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_new">新着</string>
+    <string name="nav_channels">チャンネル</string>
+    <string name="nav_saved">ためた</string>
+    <string name="nav_more">その他</string>
+    <string name="saved_title">ためた番組</string>
+    <string name="more_lists">リスト</string>
+    <string name="more_history">聴いた番組</string>
+    <string name="more_settings_summary">再生、ためる場所、見た目、バックアップ</string>
+    <string name="more_about_summary">元のアプリの作者とライセンス</string>
+    <string name="more_donation_title">NewPipeに寄付する</string>
+    <string name="more_donation_summary">NewPipeのサイトを開きます</string>
+</resources>

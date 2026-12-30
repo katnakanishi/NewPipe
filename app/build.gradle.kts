@@ -89,14 +89,10 @@ configure<ApplicationExtension> {
             signingConfig = signingConfigs.getByName("debug")
             isDefault = true
 
-            // suffix the app id and the app name with git branch name
-            if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
-                applicationIdSuffix = ".continuous"
-                resValue("string", "app_name", "NewPipe Continuous")
-            } else {
-                applicationIdSuffix = ".continuous.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipe $workingBranch")
-            }
+            // "Tameru", a personal build that is installed next to NewPipe.
+            // CI signs with a throwaway key; the APK is signed again with a fixed key afterwards.
+            applicationIdSuffix = ".tameru"
+            resValue("string", "app_name", "ためる")
         }
     }
 

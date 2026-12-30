@@ -12,6 +12,7 @@ import android.os.Environment;
 import android.os.IBinder;
 import android.view.LayoutInflater;
 import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -75,16 +76,18 @@ public class MissionsFragment extends Fragment {
         @Override
         public void onServiceConnected(ComponentName name, IBinder binder) {
             mBinder = (DownloadManagerBinder) binder;
-            mBinder.clearDownloadNotifications();
-
             mAdapter = new MissionAdapter(mContext, mBinder.getDownloadManager(), mEmpty, getView());
 
             mAdapter.setRecover(MissionsFragment.this::recoverMission);
 
             setAdapterButtons();
 
-            mBinder.addMissionEventListener(mAdapter);
-            mBinder.enableNotifications(false);
+            // next to the shown tab, this fragment is created but not resumed
+            if (isResumed()) {
+                mBinder.clearDownloadNotifications();
+                mBinder.addMissionEventListener(mAdapter);
+                mBinder.enableNotifications(false);
+            }
 
             updateList();
         }
@@ -102,7 +105,7 @@ public class MissionsFragment extends Fragment {
         View v = inflater.inflate(R.layout.missions, container, false);
 
         mPrefs = PreferenceManager.getDefaultSharedPreferences(requireActivity());
-        mLinear = mPrefs.getBoolean("linear", false);
+        mLinear = mPrefs.getBoolean("linear", true);
 
         // Bind the service
         mContext.bindService(new Intent(mContext, DownloadManagerService.class), mConnection, Context.BIND_AUTO_CREATE);
@@ -159,17 +162,27 @@ public class MissionsFragment extends Fragment {
 
 
     @Override
-    public void onDestroy() {
-        super.onDestroy();
+    public void onDestroyView() {
+        // the view can be destroyed and created again when this is a tab of the main screen
+        super.onDestroyView();
+        mContext.unbindService(mConnection);
         if (mBinder == null || mAdapter == null) return;
 
         mBinder.removeMissionEventListener(mAdapter);
         mBinder.enableNotifications(true);
-        mContext.unbindService(mConnection);
         mAdapter.onDestroy();
 
         mBinder = null;
         mAdapter = null;
+    }
+
+    @Override
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+        super.onCreateOptionsMenu(menu, inflater);
+        // DownloadActivity adds the menu by itself
+        if (menu.findItem(R.id.switch_mode) == null) {
+            inflater.inflate(R.menu.download_menu, menu);
+        }
     }
 
     @Override
@@ -179,6 +192,10 @@ public class MissionsFragment extends Fragment {
         mStart = menu.findItem(R.id.start_downloads);
         mPause = menu.findItem(R.id.pause_downloads);
 
+        if (mSwitch != null) {
+            mSwitch.setIcon(mLinear ? R.drawable.ic_apps : R.drawable.ic_list);
+            mSwitch.setTitle(mLinear ? R.string.grid : R.string.list);
+        }
         if (mAdapter != null) setAdapterButtons();
 
         super.onPrepareOptionsMenu(menu);
@@ -290,6 +307,9 @@ public class MissionsFragment extends Fragment {
     public void onResume() {
         super.onResume();
 
+        // keep the service, and so the downloads, running after leaving this screen
+        mContext.startService(new Intent(mContext, DownloadManagerService.class));
+
         if (mAdapter != null) {
             mAdapter.onResume();
 
@@ -301,7 +321,10 @@ public class MissionsFragment extends Fragment {
             mBinder.addMissionEventListener(mAdapter);
             mAdapter.checkMasterButtonsVisibility();
         }
-        if (mBinder != null) mBinder.enableNotifications(false);
+        if (mBinder != null) {
+            mBinder.clearDownloadNotifications();
+            mBinder.enableNotifications(false);
+        }
     }
 
     @Override

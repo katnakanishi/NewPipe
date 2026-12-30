@@ -390,8 +390,9 @@ public class ChannelFragment extends BaseStateFragment<ChannelInfo>
                 .getColor(activity, R.color.subscribed_background_color);
         final int subscribedText = ContextCompat.getColor(activity, R.color.subscribed_text_color);
         final int subscribeBackground = ColorUtils.blendARGB(ThemeHelper
-                .resolveColorFromAttr(activity, R.attr.colorPrimary), subscribedBackground, 0.35f);
-        final int subscribeText = ContextCompat.getColor(activity, R.color.subscribe_text_color);
+                .resolveColorFromAttr(activity, R.attr.colorAccent), subscribedBackground, 0.15f);
+        final int subscribeText = ThemeHelper
+                .resolveColorFromAttr(activity, R.attr.onStrongColor);
 
         if (isSubscribed) {
             binding.channelSubscribeButton.setText(R.string.subscribed_button_title);
