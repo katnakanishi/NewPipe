@@ -1,0 +1,242 @@
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: assembleContinuous
+Type-safe project accessors is an incubating feature.
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources NO-SOURCE
+> Task :buildSrc:compileKotlin
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:classes UP-TO-DATE
+
+> Task :buildSrc:jar
+:jar: No valid plugin descriptors were found in META-INF/gradle-plugins
+
+> Configure project :app
+w: file:///home/runner/work/NewPipe/NewPipe/app/build.gradle.kts:145:30: 'fun provideDelegate(thisRef: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<Configuration>' is deprecated. Use 'val element = create(name)' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/app/build.gradle.kts:145:30: 'val <T : Any> NamedDomainObjectContainer<T>.creating: NamedDomainObjectContainerCreatingDelegateProvider<T>' is deprecated. Use 'val element = create(name)' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/app/build.gradle.kts:145:30: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+
+> Configure project :shared
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:18:35: 'fun <U : Task> RegisteringDomainObjectDelegateProviderWithTypeAndAction<out TaskContainer, U>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<U>>' is deprecated. Use 'val task = tasks.register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:18:35: 'fun <T : Any, C : PolymorphicDomainObjectContainer<T>, U : T> C.registering(type: KClass<U>, action: U.() -> Unit): RegisteringDomainObjectDelegateProviderWithTypeAndAction<out C, U>' is deprecated. Use 'val element = register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:18:35: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:130:34: 'fun provideDelegate(thisRef: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<KotlinSourceSet>' is deprecated. Use 'val element = getByName(name)' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:130:34: 'fun <T : Any, U : NamedDomainObjectCollection<T>> U.getting(configuration: T.() -> Unit): NamedDomainObjectCollectionDelegateProvider<T>' is deprecated. Use 'val element = getByName(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:130:34: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:140:24: 'fun provideDelegate(thisRef: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<KotlinSourceSet>' is deprecated. Use 'val element = getByName(name)' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:140:24: 'fun <T : Any, U : NamedDomainObjectCollection<T>> U.getting(configuration: T.() -> Unit): NamedDomainObjectCollectionDelegateProvider<T>' is deprecated. Use 'val element = getByName(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/runner/work/NewPipe/NewPipe/shared/build.gradle.kts:140:24: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+Configuration 'continuousCompileClasspath' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+Configuration 'continuousRuntimeClasspath' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preContinuousBuild UP-TO-DATE
+> Task :shared:androidPreBuild UP-TO-DATE
+> Task :shared:preAndroidMainBuild UP-TO-DATE
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:buildConfigGenerator
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForAndroidMain NO-SOURCE
+> Task :shared:prepareAndroidMainArtProfile
+> Task :shared:mergeAndroidMainJniLibFolders
+> Task :app:mergeContinuousJniLibFolders
+> Task :shared:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :shared:generateAndroidMainEmptyResourceFiles
+> Task :shared:copyAndroidMainJniLibsProjectOnly
+> Task :shared:convertXmlValueResourcesForCommonMain
+> Task :shared:copyNonXmlValueResourcesForCommonMain
+> Task :shared:prepareComposeResourcesTaskForCommonMain
+
+> Task :shared:prepareLibraryDefinitionsAndroidMain
+GitHub `rate_limit` exhausted. Won't be able to use the GitHub API. Please check if the token is provided, or enable `offlineMode`.
+No dependencies found for variant: androidMain
+
+> Task :shared:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :shared:packageAndroidMainResources
+> Task :shared:generateResourceAccessorsForCommonMain
+> Task :shared:generateActualResourceCollectorsForAndroidMain
+> Task :shared:generateComposeResClass
+> Task :shared:generateExpectResourceCollectorsForCommonMain
+> Task :shared:parseAndroidMainLocalResources
+> Task :app:mergeContinuousArtProfile
+> Task :app:mergeContinuousNativeLibs
+> Task :shared:generateAndroidMainRFile
+> Task :app:checkContinuousDuplicateClasses
+
+> Task :app:stripContinuousDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libsqliteJni.so. Run with --info option to learn more.
+
+> Task :app:dataBindingMergeDependencyArtifactsContinuous
+> Task :app:extractContinuousNativeSymbolTables
+> Task :app:mergeContinuousNativeDebugMetadata NO-SOURCE
+> Task :app:generateContinuousResValues
+> Task :app:generateContinuousResources
+> Task :app:processContinuousNavigationResources
+> Task :app:generateContinuousBuildConfig
+> Task :app:javaPreCompileContinuous
+> Task :shared:writeAndroidMainAarMetadata
+> Task :app:checkContinuousAarMetadata
+> Task :app:createContinuousCompatibleScreenManifests
+
+> Task :app:prepareLibraryDefinitionsContinuous
+GitHub `rate_limit` exhausted. Won't be able to use the GitHub API. Please check if the token is provided, or enable `offlineMode`.
+
+> Task :app:extractContinuousSupportedLocales
+> Task :app:mapContinuousSourceSetPaths
+> Task :shared:processAndroidMainManifest
+> Task :app:generateContinuousLocaleConfig
+> Task :app:compileContinuousNavigationResources
+> Task :app:expandContinuousL8ArtProfileWildcards
+> Task :app:extractDeepLinksContinuous
+
+> Task :app:processContinuousMainManifest
+/home/runner/work/NewPipe/NewPipe/app/src/main/AndroidManifest.xml Warning:
+	provider#org.acra.attachment.AcraContentProvider@android:authorities was tagged at AndroidManifest.xml:0 to replace other declarations but no other declaration present
+
+> Task :app:processContinuousManifest
+> Task :app:processContinuousManifestForPackage
+> Task :shared:mapAndroidMainSourceSetPaths
+> Task :shared:compileAndroidMainLibraryResources
+> Task :app:extractProguardFiles
+> Task :app:mergeContinuousStartupProfile
+> Task :app:generateContinuousAssets UP-TO-DATE
+> Task :shared:generateAndroidMainAssets UP-TO-DATE
+> Task :shared:mergeAndroidMainAssets
+> Task :app:mergeContinuousAssets
+> Task :app:packageContinuousResources
+> Task :app:parseContinuousLocalResources
+> Task :app:compressContinuousAssets
+> Task :app:extractContinuousVersionControlInfo
+> Task :shared:prepareLintJarForPublish
+> Task :app:generateContinuousRFile
+> Task :app:mergeContinuousResources
+> Task :shared:checkAndroidMainAarMetadata
+> Task :app:dataBindingGenBaseClassesContinuous
+> Task :app:collectContinuousDependencies
+> Task :app:sdkContinuousDependencyData
+> Task :app:validateSigningContinuous
+> Task :app:writeContinuousAppMetadata
+> Task :app:writeContinuousSigningConfigVersions
+> Task :shared:extractAndroidMainAnnotations
+> Task :app:processContinuousResources
+> Task :shared:compileAndroidMain
+w: Koin compiler plugin: Kotlin 2.4.21 is newer than the newest verified version (2.4.20) — proceeding with the 2.4.20 adapter. If compilation fails, check for a koin-compiler-plugin update. Verified versions: 2.3.20, 2.4.0, 2.4.10, 2.4.20.
+
+> Task :shared:mergeAndroidMainGeneratedProguardFiles
+> Task :shared:compressAndroidMainJavaRes
+> Task :shared:exportAndroidMainConsumerProguardFiles
+> Task :shared:mergeAndroidMainJavaResource
+> Task :shared:bundleAndroidMainClassesToCompileJar
+> Task :shared:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:createFullJarAndroidMain
+> Task :shared:syncAndroidMainLibJars
+> Task :shared:bundleAndroidMainLocalLintAar
+
+> Task :app:kspContinuousKotlin
+w: [ksp] /home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/database/feed/dao/FeedDAO.kt:178: The DAO function return type (kotlin.collections.List<java.time.OffsetDateTime?>) with the nullable type argument is meaningless because for now Room will never put a null value in a result.
+w: [ksp] /home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/database/feed/dao/FeedDAO.kt:181: The DAO function return type (kotlin.collections.List<java.time.OffsetDateTime?>) with the nullable type argument is meaningless because for now Room will never put a null value in a result.
+
+> Task :app:kaptGenerateStubsContinuousKotlin
+
+> Task :app:kaptContinuousKotlin
+warning: The following options were not recognized by any processor: '[room.internal.schemaInput, room.internal.schemaOutput, kapt.kotlin.generated]'
+
+> Task :app:compileContinuousKotlin
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/App.kt:210:21 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Thread.UncaughtExceptionHandler?'.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/error/ErrorActivity.kt:119:17 'fun onBackPressed(): Unit' is deprecated. This method has been deprecated in favor of using the
+      {@link OnBackPressedDispatcher} via {@link #getOnBackPressedDispatcher()}.
+      The OnBackPressedDispatcher controls how back button events are dispatched
+      to one or more {@link OnBackPressedCallback} objects.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/error/ErrorInfo.kt:184:30 'class ExoPlaybackException : PlaybackException' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/error/ErrorInfo.kt:202:43 'class ExoPlaybackException : PlaybackException' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/error/ErrorInfo.kt:205:43 'class ExoPlaybackException : PlaybackException' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/error/ErrorPanelHelper.kt:75:26 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:112:9 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:221:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:222:15 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:231:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:256:22 'fun onOptionsItemSelected(p0: MenuItem): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:286:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:287:15 'fun onDestroyOptionsMenu(): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/FeedFragment.kt:700:38 'fun bundleOf(vararg pairs: Pair<String, Any?>): Bundle' is deprecated. This method does not provide type safety at compile time. Use the platform `Bundle` class directly instead.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/feed/service/FeedLoadManager.kt:243:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Info'.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/SubscriptionFragment.kt:62:9 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/SubscriptionFragment.kt:98:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/SubscriptionFragment.kt:99:15 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/dialog/FeedGroupDialog.kt:122:26 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/dialog/FeedGroupDialog.kt:124:27 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/dialog/FeedGroupDialog.kt:501:36 'static field SHOW_IMPLICIT: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/dialog/FeedGroupDialog.kt:509:32 'static field HIDE_NOT_ALWAYS: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/dialog/FeedGroupDialog.kt:518:36 'static field SHOW_IMPLICIT: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/dialog/FeedGroupDialog.kt:526:32 'static field HIDE_NOT_ALWAYS: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/local/subscription/dialog/FeedGroupDialog.kt:546:32 'fun bundleOf(vararg pairs: Pair<String, Any?>): Bundle' is deprecated. This method does not provide type safety at compile time. Use the platform `Bundle` class directly instead.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/player/mediabrowser/MediaBrowserPlaybackPreparer.kt:12:8 'class MediaSessionConnector : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/player/mediabrowser/MediaBrowserPlaybackPreparer.kt:102:17 'interface Player : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/export/ImportExportManager.kt:39:35 'val FILE_NAME_SERIALIZED_PREFS: String' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/export/ImportExportManager.kt:93:69 'val FILE_NAME_SERIALIZED_PREFS: String' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/export/ImportExportManager.kt:109:65 'val FILE_NAME_SERIALIZED_PREFS: String' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/export/ImportExportManager.kt:143:63 'val FILE_NAME_SERIALIZED_PREFS: String' is deprecated. Serializing preferences with Java's ObjectOutputStream is vulnerable to injections.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/notifications/NotificationModeConfigFragment.kt:42:9 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/notifications/NotificationModeConfigFragment.kt:80:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/notifications/NotificationModeConfigFragment.kt:81:15 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/notifications/NotificationModeConfigFragment.kt:85:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/NewPipe/NewPipe/app/src/main/java/org/schabi/newpipe/settings/notifications/NotificationModeConfigFragment.kt:92:27 'fun onOptionsItemSelected(p0: MenuItem): Boolean' is deprecated. Deprecated in Java.
+
+> Task :app:compileContinuousJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:copyRoomSchemas NO-SOURCE
+> Task :app:mergeContinuousGeneratedProguardFiles
+> Task :app:compressContinuousJavaRes
+> Task :app:mergeContinuousJavaResource
+> Task :app:expandContinuousArtProfileWildcards
+> Task :app:generateContinuousLintVitalReportModel
+
+> Task :app:lintVitalAnalyzeContinuous
+com.evernote.android.state.lint.registry.StateIssueRegistry in /home/runner/.gradle/caches/9.8.2/transforms/4d1c72594004dee45161112bac6500cd/transformed/android-state-1.4.1/jars/lint.jar does not specify a vendor; see IssueRegistry#vendor
+
+> Task :app:minifyContinuousWithR8
+> Task :app:lintVitalReportContinuous
+> Task :app:lintVitalContinuous
+> Task :app:convertShrunkResourcesToBinaryContinuous
+> Task :app:optimizeContinuousResources
+> Task :app:l8DexDesugarLibContinuous
+> Task :app:compileContinuousArtProfile
+> Task :app:packageContinuous
+> Task :app:assembleContinuous
+> Task :app:createContinuousApkListingFileRedirect
+
+[Incubating] Problems report is available at: file:///home/runner/work/NewPipe/NewPipe/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6m 40s
+99 actionable tasks: 99 executed
+Configuration cache entry stored.
