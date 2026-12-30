@@ -3,7 +3,7 @@
 
     <!-- Follows service's primary color -->
     <style name="ServiceColoredButton" parent="Widget.AppCompat.Button.Colored">
-        <item name="colorButtonNormal">?attr/colorAccent</item>
+        <item name="colorButtonNormal">?attr/strongColor</item>
         <item name="android:textColor">?attr/onStrongColor</item>
         <item name="colorControlHighlight">@color/dark_ripple_color</item>
     </style>
